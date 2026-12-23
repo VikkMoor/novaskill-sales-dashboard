@@ -1,0 +1,694 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Аналитический отчёт NovaSkill: переход к собственному отделу продаж">
+    <title>NovaSkill | Отчёт по отделу продаж</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Библиотека для графиков -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="brand">NOVASKILL <span>ANALYTICS</span></div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        
+<section class="hero">
+
+    <div class="hero-label">АНАЛИТИЧЕСКИЙ ОТЧЁТ · ИЮНЬ — АВГУСТ 2026</div>
+
+    <h1>
+        От аутсорса<br>
+        к собственному<br>
+        отделу продаж
+    </h1>
+
+    <p class="hero-description">
+        Поток потенциальных клиентов растёт.
+        Успевает ли текущая команда обрабатывать заявки
+        и готова ли компания перейти на собственный отдел?
+    </p>
+
+    <div class="hero-conclusion">
+        <div class="conclusion-marker"></div>
+
+        <div>
+            <div class="conclusion-title">ГЛАВНЫЙ ВЫВОД</div>
+            <p>
+                Собственный отдел стоит протестировать:
+                скорость обработки заявок требует улучшения,
+                а вечерний поток создаёт дополнительную нагрузку.
+            </p>
+        </div>
+    </div>
+
+</section>
+
+<section class="kpi-grid">
+
+    <div class="kpi-card">
+        <div class="kpi-label">ТЁПЛЫЕ КОНТАКТЫ В ДЕНЬ</div>
+        <div class="kpi-value">176</div>
+        <div class="kpi-change">+91% с июня</div>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-label">ГОРЯЧИЕ ЗАЯВКИ В ДЕНЬ</div>
+        <div class="kpi-value">18</div>
+        <div class="kpi-change">В 2 раза больше, чем в июне</div>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-label">МЕДИАНА ПЕРВОГО КАСАНИЯ</div>
+        <div class="kpi-value">8 ч 40 мин</div>
+        <div class="kpi-change negative">Слишком долго</div>
+    </div>
+
+    <div class="kpi-card">
+        <div class="kpi-label">ВЕЧЕРНИЙ ПОТОК</div>
+        <div class="kpi-value">64%</div>
+        <div class="kpi-change">Контактов с 18:30 до 22:30</div>
+    </div>
+
+</section>
+
+
+<!-- ===== ДИНАМИКА ОБРАЩЕНИЙ ===== -->
+
+<section class="analytics-section">
+
+    <div class="section-heading">
+        <div>
+            <div class="section-label">ДИНАМИКА ПОТОКА</div>
+            <h2>Обращений становится больше</h2>
+            <p class="section-description">
+                Среднее количество контактов и горячих заявок в день.
+            </p>
+        </div>
+    </div>
+
+    <div class="chart-card">
+
+        <div class="chart-top">
+            <div>
+                <div class="chart-title">Поток обращений</div>
+                <div class="chart-subtitle">Июнь — август 2026</div>
+            </div>
+
+            <div class="chart-legend">
+                <span><i class="legend-dot warm"></i>Тёплые контакты</span>
+                <span><i class="legend-dot hot"></i>Горячие заявки</span>
+            </div>
+        </div>
+
+        <div class="chart-wrapper">
+            <canvas id="leadsChart"></canvas>
+        </div>
+
+        <div class="period-selector">
+            <span class="selector-label">Выбранный период</span>
+
+            <div class="period-buttons">
+                <button class="period-btn" data-month="0">Июнь</button>
+                <button class="period-btn" data-month="1">Июль</button>
+                <button class="period-btn active" data-month="2">Август</button>
+            </div>
+        </div>
+
+        <div class="period-details">
+            <div class="period-stat">
+                <span class="period-stat-label">Тёплые контакты в день</span>
+                <strong id="warmValue">176</strong>
+            </div>
+
+            <div class="period-stat">
+                <span class="period-stat-label">Горячие заявки в день</span>
+                <strong id="hotValue">18</strong>
+            </div>
+
+            <div class="period-stat">
+                <span class="period-stat-label">Доля горячих заявок</span>
+                <strong id="hotShare">10,2%</strong>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="insight-card">
+        <div class="insight-icon">↗</div>
+        <div>
+            <strong>Поток почти удвоился за три месяца</strong>
+            <p>
+                Количество тёплых контактов выросло на 91%,
+                а горячих заявок — в два раза.
+                Команде приходится обрабатывать всё больше обращений.
+            </p>
+        </div>
+    </div>
+
+</section>
+
+
+<!-- ===== СКОРОСТЬ ОБРАБОТКИ ЗАЯВОК ===== -->
+
+<section class="response-section">
+
+    <div class="section-heading">
+        <div>
+            <div class="section-label">СКОРОСТЬ ОБРАБОТКИ</div>
+            <h2>Клиенты ждут слишком долго</h2>
+            <p class="section-description">
+                Скорость первого контакта и распределение нагрузки
+                показывают, насколько эффективно команда работает с потоком.
+            </p>
+        </div>
+    </div>
+
+    <!-- Главный показатель -->
+
+    <div class="response-main-card">
+
+        <div class="response-main-info">
+            <div class="response-label">МЕДИАНА ПЕРВОГО КАСАНИЯ</div>
+            <div class="response-time">8 ч 40 мин</div>
+            <p>
+                Половина обращений получает первое касание
+                не быстрее этого времени.
+            </p>
+        </div>
+
+        <div class="response-warning">
+            <span class="warning-icon">!</span>
+            <span>Риск потери заинтересованных клиентов</span>
+        </div>
+
+    </div>
+
+    <!-- Скорость ответа -->
+
+    <div class="response-metrics">
+
+        <div class="response-metric-card">
+            <div class="metric-number">6%</div>
+            <div class="metric-title">Ответ за 15 минут</div>
+            <div class="metric-description">
+                Лишь небольшая часть обращений получает быстрый ответ.
+            </div>
+            <div class="metric-progress">
+                <div class="progress-fill progress-fast"></div>
+            </div>
+        </div>
+
+        <div class="response-metric-card">
+            <div class="metric-number">34%</div>
+            <div class="metric-title">Ответ за 3 рабочих часа</div>
+            <div class="metric-description">
+                Доля обращений с ответом в пределах трёх рабочих часов.
+            </div>
+            <div class="metric-progress">
+                <div class="progress-fill progress-medium"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Автоматика и вечерняя нагрузка -->
+
+    <div class="response-bottom-grid">
+
+        <div class="automation-card">
+            <div class="bottom-card-label">ПЕРВЫЙ КОНТАКТ</div>
+
+            <div class="automation-value">65%</div>
+
+            <p>
+                Входящих сообщений сначала получают ответ только от автоматики.
+                Человек подключается позже или не подключается.
+            </p>
+
+            <div class="automation-bar">
+                <div class="automation-bar-fill"></div>
+            </div>
+
+            <div class="bar-caption">
+                <span>Автоматический ответ</span>
+                <span>65%</span>
+            </div>
+        </div>
+
+        <div class="evening-card">
+            <div class="bottom-card-label">ВРЕМЯ ПИКОВОЙ НАГРУЗКИ</div>
+
+            <div class="evening-value">64%</div>
+
+            <p>
+                Контактов поступает в вечерние часы,
+                когда особенно важно обеспечить доступность менеджеров.
+            </p>
+
+            <div class="evening-time">
+                <span class="clock-icon">◷</span>
+                <strong>18:30 — 22:30</strong>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Вывод -->
+
+    <div class="response-insight">
+        <div class="insight-icon">↗</div>
+        <div>
+            <strong>Проблема не только в количестве менеджеров, но и в графике работы.</strong>
+            <p>
+                Основной поток приходит вечером, а скорость первого касания
+                остаётся низкой. Собственная команда позволит точнее распределять
+                смены и контролировать качество обработки обращений.
+            </p>
+        </div>
+    </div>
+
+</section>
+
+
+<!-- ===== ВОРОНКА ПРОДАЖ ===== -->
+
+<section class="funnel-section">
+
+    <div class="section-heading">
+        <div>
+            <div class="section-label">КОНВЕРСИЯ ПРОДАЖ</div>
+            <h2>Горячие заявки конвертируются лучше</h2>
+            <p class="section-description">
+                Сравним путь клиента от первого диалога до полной оплаты.
+            </p>
+        </div>
+    </div>
+
+    <div class="funnel-card">
+
+        <div class="funnel-header">
+            <div>
+                <div class="funnel-title">Воронка продаж</div>
+                <div class="funnel-subtitle">Результаты на каждые 100 обращений</div>
+            </div>
+
+            <div class="funnel-switch">
+                <button class="funnel-btn active" data-funnel="warm">
+                    Тёплые контакты
+                </button>
+                <button class="funnel-btn" data-funnel="hot">
+                    Горячие заявки
+                </button>
+            </div>
+        </div>
+
+        <!-- Этапы воронки -->
+
+        <div class="funnel-stages">
+
+            <div class="funnel-stage">
+                <div class="stage-info">
+                    <span class="stage-number">01</span>
+                    <span class="stage-name">Начали диалог</span>
+                    <strong class="stage-value" id="stage1Value">64</strong>
+                </div>
+
+                <div class="stage-track">
+                    <div class="stage-fill stage-fill-1" id="stage1Bar"></div>
+                </div>
+
+                <div class="stage-caption">Из 100 обращений</div>
+            </div>
+
+            <div class="funnel-stage">
+                <div class="stage-info">
+                    <span class="stage-number">02</span>
+                    <span class="stage-name">Оформили заказ или внесли деньги</span>
+                    <strong class="stage-value" id="stage2Value">18</strong>
+                </div>
+
+                <div class="stage-track">
+                    <div class="stage-fill stage-fill-2" id="stage2Bar"></div>
+                </div>
+
+                <div class="stage-caption">Из 100 обращений</div>
+            </div>
+
+            <div class="funnel-stage">
+                <div class="stage-info">
+                    <span class="stage-number">03</span>
+                    <span class="stage-name">Полностью оплатили за 14 дней</span>
+                    <strong class="stage-value" id="stage3Value">7</strong>
+                </div>
+
+                <div class="stage-track">
+                    <div class="stage-fill stage-fill-3" id="stage3Bar"></div>
+                </div>
+
+                <div class="stage-caption">Из 100 обращений</div>
+            </div>
+
+        </div>
+
+        <!-- Итог -->
+
+        <div class="funnel-result">
+            <div>
+                <div class="result-label">ПОЛНАЯ ОПЛАТА ЗА 14 ДНЕЙ</div>
+                <div class="result-description" id="resultDescription">
+                    Из 100 тёплых контактов полностью оплачивают 7.
+                </div>
+            </div>
+
+            <div class="result-value" id="resultValue">7%</div>
+        </div>
+
+    </div>
+
+    <!-- Сравнение -->
+
+    <div class="funnel-comparison">
+
+        <div class="comparison-card">
+            <div class="comparison-label">ТЁПЛЫЕ КОНТАКТЫ</div>
+            <div class="comparison-value">7%</div>
+            <p>Полностью оплачивают за 14 дней.</p>
+        </div>
+
+        <div class="comparison-card comparison-highlight">
+            <div class="comparison-label">ГОРЯЧИЕ ЗАЯВКИ</div>
+            <div class="comparison-value">43%</div>
+            <p>Полностью оплачивают за 14 дней.</p>
+        </div>
+
+        <div class="comparison-card">
+            <div class="comparison-label">РАЗНИЦА</div>
+            <div class="comparison-value">×6,1</div>
+            <p>Горячие заявки дают примерно в 6,1 раза больше полных оплат.</p>
+        </div>
+
+    </div>
+
+    <!-- Вывод -->
+
+    <div class="funnel-insight">
+        <div class="insight-icon">↗</div>
+        <div>
+            <strong>Скорость обработки особенно важна для горячих заявок.</strong>
+            <p>
+                Они значительно чаще доходят до полной оплаты.
+                Поэтому важно не просто увеличивать число контактов,
+                а быстро подключать менеджеров к наиболее заинтересованным клиентам.
+            </p>
+        </div>
+    </div>
+
+</section>
+
+
+<!-- ===== РАСЧЁТ ЧИСЛЕННОСТИ КОМАНДЫ ===== -->
+
+<section class="staff-section">
+
+    <div class="section-heading">
+        <div>
+            <div class="section-label">ПЛАНИРОВАНИЕ КОМАНДЫ</div>
+            <h2>Сколько менеджеров нужно?</h2>
+            <p class="section-description">
+                Рассчитаем численность команды для ежедневной обработки
+                входящего потока.
+            </p>
+        </div>
+    </div>
+
+    <!-- Исходные данные -->
+
+    <div class="staff-facts">
+
+        <div class="staff-fact">
+            <div class="fact-label">ЕЖЕДНЕВНАЯ НАГРУЗКА</div>
+            <div class="fact-value">48 <span>часов</span></div>
+            <p>Полезной работы всего отдела в день</p>
+        </div>
+
+        <div class="staff-fact">
+            <div class="fact-label">НОРМА НА МЕНЕДЖЕРА</div>
+            <div class="fact-value">7 <span>часов</span></div>
+            <p>Полезной работы за одну смену</p>
+        </div>
+
+        <div class="staff-fact">
+            <div class="fact-label">РАБОТА ОТДЕЛА</div>
+            <div class="fact-value">7 <span>дней</span></div>
+            <p>Без выходных</p>
+        </div>
+
+    </div>
+
+    <!-- Калькулятор смены -->
+
+    <div class="staff-calculator">
+
+        <div class="calculator-heading">
+            <div>
+                <div class="chart-title">Сценарий загрузки команды</div>
+                <div class="chart-subtitle">
+                    Измените количество менеджеров в смене
+                </div>
+            </div>
+
+            <div class="manager-count">
+                <strong id="managerCount">7</strong>
+                <span>человек</span>
+            </div>
+        </div>
+
+        <div class="staff-slider-wrap">
+
+            <div class="slider-labels">
+                <span>4 менеджера</span>
+                <span>10 менеджеров</span>
+            </div>
+
+            <input
+                type="range"
+                id="managerSlider"
+                class="staff-slider"
+                min="4"
+                max="10"
+                step="1"
+                value="7"
+            >
+
+        </div>
+
+        <div class="workload-result">
+
+            <div>
+                <div class="workload-label">
+                    НАГРУЗКА НА ОДНОГО МЕНЕДЖЕРА
+                </div>
+
+                <div class="workload-value">
+                    <strong id="workloadValue">6,86</strong>
+                    <span>часа в день</span>
+                </div>
+            </div>
+
+            <div class="staff-status balanced" id="staffStatus">
+                <span class="status-dot"></span>
+                <span id="statusText">Баланс</span>
+            </div>
+
+        </div>
+
+        <p class="workload-note" id="workloadNote">
+            Команда практически полностью использует доступную
+            полезную загрузку одного менеджера.
+        </p>
+
+    </div>
+
+    <!-- Расчёт штата -->
+
+    <div class="section-heading staff-subheading">
+        <div>
+            <div class="section-label">РАСЧЁТ ШТАТА</div>
+            <h2>От смен к численности команды</h2>
+            <p class="section-description">
+                Сравнение двух графиков и сценария с резервом.
+            </p>
+        </div>
+    </div>
+
+    <div class="headcount-grid">
+
+        <div class="headcount-card">
+            <div class="headcount-label">ГРАФИК 6 СМЕН В НЕДЕЛЮ</div>
+            <div class="headcount-value">8</div>
+            <p>
+                Минимальная численность при шести сменах
+                на одного сотрудника.
+            </p>
+        </div>
+
+        <div class="headcount-card recommended-headcount">
+            <div class="headcount-label">ГРАФИК 5/2</div>
+            <div class="headcount-value">10</div>
+            <p>
+                Расчётная численность при пяти сменах
+                на одного сотрудника.
+            </p>
+        </div>
+
+        <div class="headcount-card">
+            <div class="headcount-label">5/2 + РЕЗЕРВ 20%</div>
+            <div class="headcount-value">12</div>
+            <p>
+                Плановый штат с дополнительным резервом
+                на отсутствие сотрудников.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="staff-formula">
+        <div class="formula-title">ЛОГИКА РАСЧЁТА</div>
+        <p>
+            48 часов × 7 дней = 336 полезных часов в неделю.
+        </p>
+        <p>
+            336 / 7 часов за смену = 48 менеджеро-смен в неделю.
+        </p>
+        <p>
+            48 / 5 смен = 9,6 сотрудника → 10 человек.
+        </p>
+        <p class="formula-note">
+            Резерв 20% — дополнительное плановое допущение.
+        </p>
+    </div>
+
+</section>
+
+
+<section class="recommendation-section">
+    <div class="section-heading">
+        <div class="section-label">УПРАВЛЕНЧЕСКОЕ РЕШЕНИЕ</div>
+        <h2>Собственный отдел: запускать, но поэтапно</h2>
+        <p>Данные указывают на необходимость усилить работу с заявками. Оптимальный следующий шаг — проверить собственную команду в пилотном режиме, не отказываясь сразу от подрядчика.</p>
+    </div>
+
+    <div class="recommendation-card">
+        <div class="recommendation-status">
+            <span class="status-dot"></span>
+            РЕКОМЕНДАЦИЯ
+        </div>
+
+        <h3>Запустить пилот собственного отдела продаж</h3>
+
+        <p class="recommendation-lead">
+            Начать с команды, рассчитанной на текущую нагрузку,
+            обеспечить вечернее покрытие и сравнить результаты
+            с действующей моделью аутсорсинга.
+        </p>
+
+        <div class="recommendation-stats">
+            <div class="recommendation-stat">
+                <span class="recommendation-stat-value">7</span>
+                <span class="recommendation-stat-label">менеджеров в ежедневной смене</span>
+            </div>
+
+            <div class="recommendation-stat">
+                <span class="recommendation-stat-value">10</span>
+                <span class="recommendation-stat-label">сотрудников при графике 5/2</span>
+            </div>
+
+            <div class="recommendation-stat">
+                <span class="recommendation-stat-value">12</span>
+                <span class="recommendation-stat-label">с резервом 20% на отсутствие сотрудников</span>
+            </div>
+        </div>
+
+        <button
+            class="recommendation-button"
+            id="toggleRecommendation"
+            type="button"
+            aria-expanded="false"
+            aria-controls="recommendationDetails"
+        >
+            Показать рекомендацию
+            <span class="recommendation-button-icon">↓</span>
+        </button>
+
+        <div
+            class="recommendation-details"
+            id="recommendationDetails"
+            hidden
+        >
+            <div class="recommendation-detail">
+                <span class="detail-number">01</span>
+                <div>
+                    <h4>Почему стоит изменить модель</h4>
+                    <p>С июня по август поток тёплых контактов вырос с 92 до 176 в день (+91%), а количество горячих заявок увеличилось с 9 до 18. При этом медиана первого касания составляет 8 часов 40 минут, а 65% входящих сообщений сначала получают только автоматический ответ.</p>
+                    <p>Горячие заявки показывают более высокую конверсию: 43 из 100 полностью оплачивают заказ в течение 14 дней против 7 из 100 тёплых контактов. Поэтому скорость и качество работы с горячими заявками особенно важны.</p>
+                </div>
+            </div>
+
+            <div class="recommendation-detail">
+                <span class="detail-number">02</span>
+                <div>
+                    <h4>Какую команду планировать</h4>
+                    <p>При потребности в 48 полезных часах работы ежедневно и 7 полезных часах на одного менеджера расчётная нагрузка составляет около 7 менеджеров в день.</p>
+                    <p>Для непрерывной работы без выходных это 48 смен в неделю. При графике 5/2 потребуется 10 сотрудников. Команда из 12 человек — дополнительный сценарий с условным резервом 20% на отпуска и болезни, а не обязательная нормативная численность.</p>
+                </div>
+            </div>
+
+            <div class="recommendation-detail">
+                <span class="detail-number">03</span>
+                <div>
+                    <h4>Как организовать переход</h4>
+                    <p>Запустить собственную команду поэтапно, сохранив аутсорсинг на переходный период. График смен должен обеспечивать присутствие менеджеров в вечерний пик с 18:30 до 22:30, когда поступает 64% контактов.</p>
+                    <p>Дни запусков нужно планировать отдельно: в среднем поступает 420 контактов, а пиковое значение достигает 690 контактов и 86 горячих заявок за день. Обычный штат не следует считать автоматически достаточным для такой нагрузки: потребуется временное усиление.</p>
+                </div>
+            </div>
+
+            <div class="recommendation-detail">
+                <span class="detail-number">04</span>
+                <div>
+                    <h4>Что измерять во время пилота</h4>
+                    <ul>
+                        <li>Скорость первого касания: долю ответов за 15 минут и за 3 рабочих часа.</li>
+                        <li>Долю обращений, обработанных менеджерами, а не только автоматическими сообщениями.</li>
+                        <li>Конверсию на каждом этапе воронки, особенно полную оплату за 14 дней.</li>
+                        <li>Нагрузку менеджеров, пропущенные и необработанные заявки.</li>
+                        <li>Стоимость обработки обращения и стоимость привлечения оплатившего клиента.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="recommendation-note">
+                <strong>Что ещё нужно выяснить</strong>
+                <p>В исходных данных нет стоимости услуг подрядчика, найма, зарплат и налогов. Поэтому пока нельзя утверждать, что собственный отдел будет дешевле. Пилот позволит сравнить не только качество обработки, но и фактическую экономику двух моделей.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
